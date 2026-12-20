@@ -1,3 +1,7 @@
+baseURL = "https://kaymeo.github.io/GamePulse-FCAJ-Report/"
+canonifyURLs = true
+relativeURLs = false
+
 # Change the default theme to be use when building the site with Hugo
 theme = "hugo-theme-learn"
 
@@ -10,15 +14,15 @@ home = [ "HTML", "RSS", "JSON"]
   themeVariant = "workshop"
   # Git hub repo link
   editURL = ""
-  description = ""
-  author = "journeyoftheaverageguy@gmail.com"
+  description = "GamePulse - AWS Internship Report"
+  author = "kienphamk4@gmail.com"
   showVisitedLinks = true
   disableBreadcrumb = false
   disableNextPrev = false
   
 [Languages]
 [Languages.en]
-title = "Create a new AWS account."
+title = "Internship Report."
 weight = 1
 languageName = "English"
 
@@ -35,7 +39,7 @@ url = "https://www.facebook.com/groups/awsstudygroupfcj"
 weight = 20
 
 [Languages.vi]
-title = "Tạo mới tài khoản AWS"
+title = "Báo cáo thực tập"
 weight = 2
 languageName = "Tiếng Việt"
 
