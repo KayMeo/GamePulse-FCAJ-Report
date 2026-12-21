@@ -51,6 +51,17 @@ Kết quả phản hồi thành công xác nhận gateway có thể định tuy�
 
 Các health check này xác minh khả năng hoạt động của service nhưng không thay thế cho quá trình kiểm thử toàn diện chức năng hoặc hiệu năng ứng dụng.
 
+### Kiểm tra log và điều kiện lỗi
+
+Có thể rà log gần nhất mà không thay đổi tài nguyên:
+
+```bash
+cd /home/ubuntu/Project-GamePulse
+docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail=50 gateway catalog analytics
+```
+
+Kiểm tra lỗi kết nối database hoặc lỗi định tuyến. Trong triển khai thực tế, Catalog và Analytics trả về `status: ok`, `database: connected`. Với môi trường lab riêng, nếu DNS không trỏ đúng EC2 hoặc TCP 443 bị chặn thì HTTPS có thể thất bại; kiểm tra DNS, Security Group và log Caddy trước khi thay đổi cấu hình. Không chủ động làm gián đoạn hệ thống demo để kiểm thử lỗi.
+
 ## Bước 3: Kiểm tra hệ thống giám sát hạ tầng
 
 Amazon CloudWatch được sử dụng để giám sát hạ tầng AWS và cung cấp thông tin về trạng thái vận hành.
@@ -89,6 +100,7 @@ Bảng sau tổng hợp các hoạt động kiểm tra được thực hiện tr
 | GitHub OIDC | Xác thực bằng thông tin AWS tạm thời | Thành công |
 | SSM Run Command | Thực thi lệnh từ xa | Thành công |
 | Amazon CloudWatch | Cấu hình cảnh báo hạ tầng | Đã cấu hình |
+| Amazon Athena / AWS Glue Data Catalog | Truy vấn SQL dữ liệu snapshot trên S3 | Thành công (21/12/2026) |
 
 Kết quả cho thấy các thành phần chính của ứng dụng GamePulse đã được tích hợp và triển khai thành công trên AWS.
 
@@ -119,6 +131,8 @@ Việc lựa chọn instance class có chi phí thấp và triển khai cơ sở
 
 Các giá trị hiển thị riêng lẻ có thể chênh lệch nhẹ so với tổng chi phí do quá trình làm tròn.
 
+Dự toán này là baseline trước thử nghiệm Athena/Glue, chưa bao gồm chi phí phát sinh từ truy vấn hoặc metadata của hai dịch vụ bổ sung.
+
 ## Bước 6: Đánh giá bảo mật
 
 Hệ thống GamePulse áp dụng một số biện pháp bảo mật:
@@ -131,6 +145,7 @@ Hệ thống GamePulse áp dụng một số biện pháp bảo mật:
 - Truy cập quản trị bằng AWS Systems Manager.
 - Xác thực GitHub OIDC cho workflow kiểm thử riêng biệt.
 - Sử dụng mạng nội bộ cho các backend container.
+- HTTPS công khai, chuyển hướng HTTP sang HTTPS và HSTS thông qua Caddy.
 
 Các biện pháp này tạo nền tảng bảo mật phù hợp với phạm vi hiện tại của dự án.
 
@@ -153,7 +168,6 @@ Các hạn chế này phản ánh phạm vi trình diễn và ngân sách hạ t
 
 Các hướng cải tiến trong tương lai bao gồm:
 
-- Cấu hình tên miền và kết nối HTTPS.
 - Sử dụng Load Balancer và bổ sung application instance.
 - Đánh giá khả năng triển khai Amazon RDS Multi-AZ.
 - Triển khai xác minh đầy đủ chứng chỉ PostgreSQL.
@@ -182,6 +196,19 @@ Ngày 21/12/2026, HTTPS đã được triển khai thành công bằng DuckDNS, 
 Website có thể truy cập tại [GamePulse](https://pjgamepulse.duckdns.org).
 
 Giải pháp cung cấp kết nối công khai được mã hóa mà không cần bổ sung dịch vụ AWS hoặc đăng ký tên miền trả phí.
+
+## Bước 10: Kiểm chứng tích hợp phân tích dữ liệu của nhóm
+
+Ngày 21/12/2026, nhóm đã xuất 1.000 bản ghi từ `marts.game_summary` trong PostgreSQL thành CSV gồm 15 cột (98.582 byte) và tải lên S3 tại prefix `raw/athena/game_summary/`. Bảng `gamepulse_analytics.game_summary` được đăng ký trong AWS Glue Data Catalog và truy vấn bằng Amazon Athena. Kết quả truy vấn lưu ở prefix riêng `athena-results/`.
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Xuất CSV từ RDS | 1.000 bản ghi |
+| Tải snapshot lên S3 | Thành công |
+| Bảng metadata Glue | Đã tạo |
+| Truy vấn Athena | Hai truy vấn top-10 thành công |
+
+Đây là bản snapshot xuất thủ công, không phải kết nối Athena trực tiếp với RDS. Không có Glue crawler hay lịch làm mới dữ liệu tự động. Phần này ghi nhận tích hợp của toàn nhóm; workshop cá nhân tập trung vào EC2, RDS và IAM.
 
 ## Kết luận
 

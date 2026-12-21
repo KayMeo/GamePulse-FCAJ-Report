@@ -59,6 +59,18 @@ SELECT version();
 
 Kết quả xác nhận EC2 instance có thể thiết lập kết nối PostgreSQL được xác thực đến Amazon RDS.
 
+### Chuẩn bị dữ liệu tại môi trường mới
+
+RDS mới không tự có schema và dữ liệu GamePulse. Trong dự án, bộ dữ liệu đã được khôi phục từ bản sao lưu chuẩn bị trước. Khi tái thực hiện, dùng bản sao lưu đã kiểm tra, có schema, quyền và dữ liệu phù hợp với phiên bản ứng dụng. Tài liệu `infra/db` trong repository chỉ mô tả schema dev; không dùng mật khẩu local cho production. Nếu có bản sao lưu định dạng custom của PostgreSQL, ví dụ lệnh khôi phục vào database mới trống:
+
+```bash
+PGSSLMODE=verify-full PGSSLROOTCERT=/path/to/rds-ca-bundle.pem \
+  pg_restore -h "<RDS-ENDPOINT>" -p 5432 -U "<DB-ADMIN>" \
+  -d gamepulse --exit-on-error /path/to/gamepulse.dump
+```
+
+Thay các placeholder, chuẩn bị CA bundle và role/grant production tương thích trước khi chạy. Không khôi phục đè database đang phục vụ demo. File dump dữ liệu production không được đính kèm công khai; cần bản sao lưu được phép truy cập hoặc bộ dữ liệu tự chuẩn bị. Xem [tài liệu schema](https://github.com/KayMeo/Project-GamePulse/tree/main/Project-GamePulse/infra/db).
+
 ## Bước 4: Kiểm tra các database schema
 
 Thực hiện truy vấn sau để kiểm tra các schema của ứng dụng:

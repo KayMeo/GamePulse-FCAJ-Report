@@ -40,7 +40,7 @@ A 2 GiB swap space is configured to provide additional memory flexibility during
 
 The EC2 instance is protected by a dedicated Security Group.
 
-Public web traffic is received through HTTP port 80, while administrative SSH access should be restricted to authorized sources.
+Caddy serves HTTPS on TCP 443 and redirects HTTP on TCP 80 to HTTPS. Restrict administrative SSH to authorized sources where required; Session Manager supports access without opening SSH.
 
 Application containers communicate through an internal Docker network. Backend API ports are not directly exposed to the Internet.
 

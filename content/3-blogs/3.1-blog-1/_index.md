@@ -1,5 +1,5 @@
 ﻿---
-title: "3.1. Amazon RDS and Network Isolation"
+title: "Amazon RDS and Network Isolation"
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
@@ -34,7 +34,7 @@ The application gateway is publicly accessible, while RDS is configured without 
 ```text
                  Internet
                     |
-                 HTTP :80
+                 HTTPS :443 (HTTP :80 redirects)
                     |
               Amazon EC2
               Caddy Gateway
@@ -53,7 +53,7 @@ The application gateway is publicly accessible, while RDS is configured without 
 
 Only the gateway needs to accept public application traffic. Backend services communicate with PostgreSQL over the VPC network.
 
-**[Screenshot: AWS architecture diagram showing public EC2 access and private RDS connectivity]**
+![AWS architecture diagram showing public EC2 access and private RDS connectivity](/images/gamepulse-aws-architecture.png)
 
 ## 2. Network Isolation with Amazon VPC
 
@@ -85,7 +85,7 @@ The EC2 Security Group permits application traffic through the public gateway.
 
 | Protocol | Port | Source | Purpose |
 |---|---|---|---|
-| TCP | 80 | 0.0.0.0/0 | HTTP demonstration |
+| TCP | 80 | 0.0.0.0/0 | HTTP redirect / ACME validation |
 | TCP | 443 | 0.0.0.0/0 | Public HTTPS access |
 | TCP | 22 | Restricted administrator IP, if SSH is required | Administration |
 
@@ -110,9 +110,11 @@ Source: 0.0.0.0/0
 
 This configuration would allow connections from any reachable source, subject to the remaining network and authentication controls.
 
-**[Screenshot: EC2 Security Group inbound rules]**
+![EC2 Security Group inbound rules](/images/04-ec2-security-group.png)
 
-**[Screenshot: RDS Security Group allowing TCP 5432 from the EC2 Security Group]**
+The screenshot records the initial configuration before HTTPS was added on December 21, 2026.
+
+![RDS Security Group allowing TCP 5432 from the EC2 Security Group](/images/05-rds-security-group.png)
 
 ## 4. Private PostgreSQL Connectivity
 
@@ -183,9 +185,9 @@ The GamePulse production database was restored with 1,000 game records, and the 
 
 The network configuration demonstrated that application access could be maintained without enabling public RDS connectivity.
 
-**[Screenshot: RDS Connectivity & security configuration]**
+![RDS Connectivity & security configuration](/images/14-rds-connectivity.png)
 
-**[Screenshot: Application health checks or successful database query with sensitive data hidden]**
+![Application health checks or successful database query with sensitive data hidden](/images/16-rds-data-verification.png)
 
 ## 7. Limitations and Lessons Learned
 

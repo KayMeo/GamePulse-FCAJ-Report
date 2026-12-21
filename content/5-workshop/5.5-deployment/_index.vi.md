@@ -26,5 +26,5 @@ Kiến trúc này giúp tách biệt quá trình triển khai ứng dụng với
 
 ## Nội dung
 
-- [5.5.1. Chuẩn bị cấu hình production](5.5.1-prepare-production-configuration/)
-- [5.5.2. Triển khai và kiểm tra container](5.5.2-deploy-and-verify-containers/)
+- [5.5.1. Chuẩn bị cấu hình production](5.5.1-configuration/)
+- [5.5.2. Triển khai và kiểm tra container](5.5.2-deploy/)

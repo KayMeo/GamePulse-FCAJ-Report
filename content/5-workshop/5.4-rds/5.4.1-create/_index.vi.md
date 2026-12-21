@@ -48,6 +48,8 @@ Instance class được lựa chọn nhằm tối ưu chi phí cho khối lượ
 
 Kiểu triển khai Single-AZ giúp giảm chi phí hạ tầng nhưng không cung cấp mức độ sẵn sàng tương đương với Multi-AZ.
 
+Trong **Additional configuration**, đặt tên database ban đầu là `gamepulse` để khớp với các chuỗi kết nối. Nếu database đã có sẵn thì không tạo lại.
+
 ## Bước 4: Cấu hình kết nối mạng
 
 Tại phần **Connectivity**, thiết lập các thông số sau:

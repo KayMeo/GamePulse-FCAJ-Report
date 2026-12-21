@@ -87,13 +87,13 @@ Các đánh giá trên phản ánh kinh nghiệm thực hành hiện tại của
 | Tiêu chí đánh giá | Mức độ | Nhận xét |
 |---|---|---|
 | Kiến thức chuyên môn | Tốt | Tích lũy kiến thức thực tế về hạ tầng AWS, bảo mật và triển khai ứng dụng. |
-| Khả năng học hỏi | Rất tốt | Chủ động tìm hiểu tài liệu kỹ thuật và áp dụng kiến thức mới vào dự án. |
-| Tính chủ động | Rất tốt | Chủ động phân tích các vấn đề kỹ thuật và đề xuất giải pháp phù hợp. |
+| Khả năng học hỏi | Tốt | Chủ động tìm hiểu tài liệu kỹ thuật và áp dụng kiến thức mới vào dự án. |
+| Tính chủ động | Tốt | Chủ động phân tích các vấn đề kỹ thuật và đề xuất giải pháp phù hợp. |
 | Tính kỷ luật | Tốt | Có trách nhiệm với công việc được giao và tiến độ dự án. |
 | Kỹ năng giao tiếp | Tốt | Trao đổi với các thành viên về yêu cầu kỹ thuật và các vấn đề triển khai. |
 | Kỹ năng làm việc nhóm | Tốt | Phối hợp với các thành viên trong quá trình phát triển và tích hợp ứng dụng. |
-| Khả năng giải quyết vấn đề | Rất tốt | Giải quyết các vấn đề về hạ tầng, kết nối cơ sở dữ liệu và triển khai hệ thống. |
-| Đóng góp cho dự án | Rất tốt | Tham gia phát triển ứng dụng, xây dựng hạ tầng AWS, triển khai, cấu hình bảo mật và kiểm tra hệ thống. |
+| Khả năng giải quyết vấn đề | Tốt | Giải quyết các vấn đề về hạ tầng, kết nối cơ sở dữ liệu và triển khai hệ thống. |
+| Đóng góp cho dự án | Tốt | Tham gia phát triển ứng dụng, xây dựng hạ tầng AWS, triển khai, cấu hình bảo mật và kiểm tra hệ thống. |
 
 ## Những khó khăn và bài học kinh nghiệm
 

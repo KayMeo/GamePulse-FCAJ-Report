@@ -99,6 +99,10 @@ Review retained manual snapshots and automated backups, as these resources may c
 
 Only delete retained backups after confirming that they are no longer required.
 
+### Clean up the additional analytics resources
+
+When the Athena environment is no longer needed, preserve required results, then remove the `game_summary` table and `gamepulse_analytics` database in Glue Data Catalog if dedicated to the project. Review any project-specific workgroup and objects in `athena-results/`. Removing catalog metadata does not delete S3 data. Do not remove shared catalogs or workgroups.
+
 ## Step 6: Clean up Amazon S3
 
 1. Open the Amazon S3 console.
@@ -183,6 +187,7 @@ Continue reviewing the billing dashboard until all unintended recurring charges 
 | Amazon RDS | Delete database after backup |
 | RDS snapshots | Retain or delete according to backup requirements |
 | Amazon S3 | Back up, empty, and delete dedicated bucket |
+| Athena / Glue Data Catalog | Preserve results, remove dedicated metadata and unneeded query results |
 | Public IPv4 | Release unused allocated addresses |
 | CloudWatch | Remove dedicated alarms and unnecessary logs |
 | Amazon SNS | Remove dedicated topics and subscriptions |

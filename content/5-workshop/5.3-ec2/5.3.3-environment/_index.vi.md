@@ -82,6 +82,14 @@ git --version
 
 Docker Compose được sử dụng để quản lý Gateway, các Backend API và Data Collection Pipeline tùy chọn của GamePulse.
 
+Nếu truy cập bằng Session Manager, tài khoản shell ban đầu có thể là `ssm-user`. Thêm tài khoản triển khai `ubuntu` vào nhóm Docker nếu cần, sau đó bắt đầu phiên đăng nhập mới. Thành viên nhóm Docker có quyền tương đương root; chỉ cấp cho tài khoản quản trị được tin cậy.
+
+```bash
+sudo usermod -aG docker ubuntu
+sudo -iu ubuntu
+docker ps
+```
+
 ### 4. Cấu hình bộ nhớ Swap
 
 EC2 t3.small có dung lượng RAM 2 GiB. Để hạn chế nguy cơ thiếu bộ nhớ khi khối lượng xử lý tăng đột biến, hệ thống được bổ sung 2 GiB Swap.

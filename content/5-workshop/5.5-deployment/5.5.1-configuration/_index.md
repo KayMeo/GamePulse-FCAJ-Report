@@ -34,6 +34,15 @@ pwd
 
 The application directory contains the source code, Docker Compose configuration, gateway configuration, and environment configuration templates.
 
+For a fresh server without source files, clone the repository into a separate directory as `ubuntu` and enter its nested application directory:
+
+```bash
+git clone https://github.com/KayMeo/Project-GamePulse.git ~/gamepulse-source
+cd ~/gamepulse-source/Project-GamePulse
+```
+
+`/home/ubuntu/Project-GamePulse` is the application directory prepared for the demonstration. If you use a fresh clone, run subsequent commands from the actual directory containing `docker-compose.prod.yml`. Do not overwrite an operational deployment.
+
 ## Step 2: Prepare the production environment file
 
 GamePulse uses the following configuration files:
@@ -47,7 +56,7 @@ GamePulse uses the following configuration files:
 For a new deployment, create the production environment file from the provided template:
 
 ```bash
-cp .env.prod.example .env.prod
+test -e .env.prod || (umask 077; cp .env.prod.example .env.prod)
 ```
 
 Do not overwrite an existing production environment file.
@@ -79,6 +88,16 @@ AWS_REGION=ap-southeast-2
 ```
 
 When Amazon S3 storage is enabled for the data pipeline, configure the appropriate storage mode and bucket name.
+
+### Configure HTTPS
+
+Create your own DuckDNS hostname and point its DNS record to the EC2 public IPv4 address (prefer an Elastic IP if allocated). Set `DOMAIN` to the hostname without `https://` or `:80`.
+
+```env
+DOMAIN=your-gamepulse.duckdns.org
+```
+
+The demonstration hostname is `pjgamepulse.duckdns.org`. Allow TCP 80 and 443 as described in Section 5.3.1. Caddy uses DOMAIN to configure TLS automatically; retain `caddy_data` and `caddy_config` volumes to preserve certificate state.
 
 ## Step 3: Configure Amazon RDS connectivity
 

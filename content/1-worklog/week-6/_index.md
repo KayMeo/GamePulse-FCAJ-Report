@@ -22,6 +22,7 @@ pre: " <b>1.6. </b> "
 | 4 | Explore AWS CodePipeline and automated release workflows | 25/11/2026 | 25/11/2026 | [AWS CodePipeline](https://000017.awsfcaj.com/) |
 | 5 | Study GitHub Actions workflows, jobs and runners | 26/11/2026 | 26/11/2026 | [GitHub Actions](https://docs.github.com/en/actions) |
 | 6 | Explore GHCR and container deployment strategies | 27/11/2026 | 27/11/2026 | [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) |
+| 7 | Attend AWS Community Day Vietnam 2026 as an attendee | 21/11/2026 | 21/11/2026 | [Event](../../4-events/4.1-aws-community-day/) |
 
 ### Week 6 Achievements:
 
@@ -30,3 +31,4 @@ pre: " <b>1.6. </b> "
 - Understood CI/CD stages and automated application validation.
 - Became familiar with GitHub Actions and container registries.
 - Identified a suitable deployment automation strategy for GamePulse.
+- Learned from experienced professionals and built connections within the AWS community.

@@ -20,7 +20,7 @@ pre: " <b>1.10. </b> "
 | 1 | Hoàn thiện cấu hình VPC, EC2, EBS và Security Group | 19/12/2026 | 19/12/2026 | [Amazon VPC](https://000003.awsfcaj.com/), [Amazon EC2](https://000004.awsfcaj.com/) |
 | 2 | Cấu hình Amazon RDS PostgreSQL và khôi phục database trình diễn | 19/12/2026 | 19/12/2026 | [Amazon RDS](https://000005.awsfcaj.com/) |
 | 3 | Cấu hình Amazon S3 và quyền IAM giới hạn cho EC2 | 19/12/2026 | 19/12/2026 | [IAM Roles for EC2](https://000048.awsfcaj.com/) |
-| 4 | Triển khai các container ứng dụng bằng GitHub Actions, GHCR và Docker Compose | 19/12/2026 | 19/12/2026 | [GitHub Actions](https://docs.github.com/en/actions) |
+| 4 | Triển khai container bằng Docker Compose và rà soát workflow GitHub Actions/GHCR | 19/12/2026 | 19/12/2026 | [GitHub Actions](https://docs.github.com/en/actions) |
 | 5 | Xác minh Systems Manager, xác thực GitHub OIDC và SSM Run Command | 19/12/2026 | 19/12/2026 | [AWS Systems Manager](https://000031.awsfcaj.com/), [GitHub OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws) |
 | 6 | Đánh giá các hạn chế khi triển khai CloudFront và HTTPS | 19/12/2026 | 19/12/2026 | [Amazon CloudFront](https://000094.awsfcaj.com/) |
 | 7 | Kiểm tra CloudWatch Alarm, SNS Notification và AWS Budgets | 19/12/2026 | 20/12/2026 | [Amazon CloudWatch](https://000008.awsfcaj.com/), [AWS Budgets](https://000007.awsfcaj.com/) |
@@ -30,6 +30,7 @@ pre: " <b>1.10. </b> "
 | 11 | Rà soát bảo mật hạ tầng, cấu hình tài nguyên và các hướng cải tiến | 21/12/2026 | 23/12/2026 (Dự kiến) | [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) |
 | 12 | Rà soát tài liệu kỹ thuật, ảnh minh chứng và nội dung trình diễn | 24/12/2026 | 25/12/2026 (Dự kiến) | [FCAJ Workshop Sample](https://workshop-sample.awsfcaj.com/) |
 | 13 | Cấu hình DuckDNS, triển khai HTTPS tự động bằng Caddy và Let's Encrypt, xác minh kết nối API công khai | 21/12/2026 | 21/12/2026 | [Caddy Automatic HTTPS](https://caddyserver.com/docs/automatic-https) |
+| 14 | Xuất 1.000 bản ghi từ RDS sang CSV trên S3; đăng ký bảng AWS Glue Data Catalog và kiểm thử truy vấn bằng Athena | 21/12/2026 | 21/12/2026 | [Amazon Athena](https://docs.aws.amazon.com/athena/latest/ug/) |
 
 ### Kết quả đạt được trong tuần 10:
 
@@ -44,6 +45,8 @@ pre: " <b>1.10. </b> "
 - Chuẩn bị các cơ chế giám sát hạ tầng và quản lý chi phí.
 - Ước tính chi phí vận hành hạ tầng hàng tháng là 48,09 USD.
 - Chuẩn bị sơ đồ kiến trúc AWS, blog kỹ thuật và tài liệu workshop song ngữ.
+
+- Xác minh HTTPS và truy vấn phân tích snapshot bằng Amazon Athena cùng AWS Glue Data Catalog; đây không phải pipeline thu thập tự động.
 
 ### Các công việc dự kiến còn lại:
 

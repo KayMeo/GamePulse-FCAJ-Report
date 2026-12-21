@@ -57,7 +57,7 @@ From an engineering perspective, the project establishes a reusable foundation f
 
 The proposed architecture separates the system into five functional layers.
 
-<!-- Insert the overall GamePulse architecture diagram here. -->
+![GamePulse overall AWS architecture](/images/gamepulse-aws-architecture.png)
 
 #### Presentation Layer
 
@@ -132,8 +132,12 @@ CloudWatch, SNS, and AWS Budgets support infrastructure monitoring, notification
 | Amazon CloudWatch | Infrastructure monitoring | Provides visibility into operational metrics and resource health |
 | Amazon SNS | Notifications | Supports delivery of operational alerts |
 | AWS Budgets | Cost monitoring | Helps track cloud spending against the project budget |
+| AWS Glue Data Catalog | Metadata for S3 datasets | Registers databases and tables for SQL queries |
+| Amazon Athena | SQL queries over S3 | Analyzes exported snapshots without a separate analytics server |
 
 Additional services may be evaluated as future improvements according to application requirements and AWS account availability.
+
+**December 21, 2026 update:** The team verified a snapshot analytics path from RDS to S3, AWS Glue Data Catalog and Amazon Athena. The 1,000 records were exported manually from `marts.game_summary`; no crawler or automatic refresh has been deployed. The main deployment workflow still uses SSH, with OIDC/SSM tested separately.
 
 ### 4. Technical Implementation
 
@@ -211,6 +215,10 @@ The actual monthly cost depends on the selected AWS Region, resource utilization
 AWS Budgets is used to improve cost visibility. Budget notifications do not automatically guarantee that spending remains below the configured threshold.
 
 Resources should be removed when no longer required.
+
+![AWS Pricing Calculator estimate](/images/gamepulse-aws-cost-estimate.png)
+
+The baseline infrastructure estimate is **USD 48.09/month** before credits, not an actual bill. Athena queries, Glue Data Catalog and additional usage costs are not included in this baseline estimate.
 
 ### 7. Risk Assessment
 

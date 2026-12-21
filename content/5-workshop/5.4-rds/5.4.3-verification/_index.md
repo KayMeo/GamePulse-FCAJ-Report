@@ -59,6 +59,18 @@ SELECT version();
 
 The output confirms that the EC2 instance can establish an authenticated PostgreSQL connection to Amazon RDS.
 
+### Prepare data in a fresh environment
+
+A newly created RDS database does not contain GamePulse schemas or records. The project restored a prepared database backup. To reproduce the workshop, use an authorized, compatible backup containing the necessary schemas, grants and data. The repository's `infra/db` documentation describes development schemas; do not reuse local passwords in production. If a PostgreSQL custom-format backup is available, an example restoration into a new empty database is:
+
+```bash
+PGSSLMODE=verify-full PGSSLROOTCERT=/path/to/rds-ca-bundle.pem \
+  pg_restore -h "<RDS-ENDPOINT>" -p 5432 -U "<DB-ADMIN>" \
+  -d gamepulse --exit-on-error /path/to/gamepulse.dump
+```
+
+Replace the placeholders, configure the RDS CA bundle and prepare compatible production roles/grants before running. Do not restore over the operational demonstration database. The production dataset dump is not attached publicly; an authorized backup or independently prepared dataset is required. See the [database schema documentation](https://github.com/KayMeo/Project-GamePulse/tree/main/Project-GamePulse/infra/db).
+
 ## Step 4: Verify the database schemas
 
 Execute the following query to inspect the application schemas:

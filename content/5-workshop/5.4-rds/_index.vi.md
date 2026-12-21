@@ -26,6 +26,6 @@ RDS được triển khai trong cùng VPC với máy chủ ứng dụng, sử d�
 
 ## Nội dung
 
-- [5.4.1. Khởi tạo cơ sở dữ liệu PostgreSQL](5.4.1-create-a-postgresql-database/)
-- [5.4.2. Cấu hình kết nối cơ sở dữ liệu](5.4.2-configure-database-connectivity/)
-- [5.4.3. Kiểm tra truy cập cơ sở dữ liệu](5.4.3-verify-database-access/)
+- [5.4.1. Khởi tạo cơ sở dữ liệu PostgreSQL](5.4.1-create/)
+- [5.4.2. Cấu hình kết nối cơ sở dữ liệu](5.4.2-connectivity/)
+- [5.4.3. Kiểm tra truy cập cơ sở dữ liệu](5.4.3-verification/)

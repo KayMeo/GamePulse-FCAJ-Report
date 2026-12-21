@@ -99,6 +99,10 @@ Kiểm tra các manual snapshot và automated backup được giữ lại vì nh
 
 Chỉ xóa các bản sao lưu sau khi xác nhận chúng không còn cần thiết.
 
+### Dọn dữ liệu phân tích bổ sung
+
+Nếu không còn cần môi trường Athena, lưu kết quả cần giữ rồi xóa bảng `game_summary` và database `gamepulse_analytics` trong Glue Data Catalog nếu chỉ dành cho dự án. Kiểm tra workgroup riêng của dự án (nếu có) và các object kết quả trong `athena-results/`. Xóa catalog metadata không tự động xóa dữ liệu S3. Không xóa catalog hoặc workgroup dùng chung.
+
 ## Bước 6: Dọn dẹp Amazon S3
 
 1. Truy cập Amazon S3 Console.
@@ -183,6 +187,7 @@ Tiếp tục kiểm tra Billing Dashboard cho đến khi các khoản chi phí �
 | Amazon RDS | Xóa cơ sở dữ liệu sau khi sao lưu |
 | RDS snapshot | Giữ lại hoặc xóa theo yêu cầu sao lưu |
 | Amazon S3 | Sao lưu, làm trống và xóa bucket dành riêng |
+| Athena / Glue Data Catalog | Lưu kết quả cần thiết, xóa metadata riêng và dữ liệu kết quả không dùng |
 | Public IPv4 | Giải phóng địa chỉ đã cấp phát không sử dụng |
 | CloudWatch | Xóa alarm và log không còn cần thiết |
 | Amazon SNS | Xóa topic và subscription dành riêng |

@@ -113,6 +113,15 @@ Open the custom Amazon S3 policy and inspect its JSON configuration.
 
 ![GamePulse restricted S3 policy](/images/20-ec2-s3-policy.png)
 
+Verify from EC2 using AWS CLI v2 (without entering long-lived access keys). Use the authorized bucket and prefix:
+
+```bash
+aws sts get-caller-identity --region ap-southeast-2
+aws s3 ls "s3://<BUCKET-NAME>/raw/" --region ap-southeast-2
+```
+
+Replace `<BUCKET-NAME>` with your own bucket. Expect an assumed-role identity and an object listing under the permitted prefix; do not publish real account IDs or role ARNs in screenshots.
+
 ## Security considerations
 
 Using an EC2 IAM role allows applications and supported AWS SDKs to obtain temporary credentials through the EC2 instance profile.

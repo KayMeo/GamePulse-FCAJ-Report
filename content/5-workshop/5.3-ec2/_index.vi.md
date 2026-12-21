@@ -40,7 +40,7 @@ Dung lượng swap 2 GiB được cấu hình nhằm hỗ trợ bộ nhớ trong
 
 EC2 instance được bảo vệ bằng một Security Group riêng.
 
-Lưu lượng truy cập website được tiếp nhận thông qua cổng HTTP 80, trong khi quyền truy cập quản trị bằng SSH cần được giới hạn cho các nguồn được phép.
+Caddy tiếp nhận HTTPS qua TCP 443 và chuyển hướng HTTP trên TCP 80 sang HTTPS. Nguồn truy cập quản trị SSH (nếu cần) phải được giới hạn; Session Manager hỗ trợ quản trị không cần mở cổng SSH.
 
 Các container ứng dụng giao tiếp thông qua mạng nội bộ của Docker. Các cổng API backend không được mở trực tiếp ra Internet.
 

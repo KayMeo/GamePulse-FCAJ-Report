@@ -51,6 +51,17 @@ The successful responses confirm that the gateway can route requests to the inte
 
 These health checks verify service availability but do not replace comprehensive application or performance testing.
 
+### Check logs and failure conditions
+
+Review recent logs without changing resources:
+
+```bash
+cd /home/ubuntu/Project-GamePulse
+docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail=50 gateway catalog analytics
+```
+
+Look for database connectivity or routing errors. In the verified deployment, both Catalog and Analytics returned `status: ok`, `database: connected`. In a separate lab, incorrect DNS or blocked TCP 443 can cause HTTPS failure; inspect DNS, security groups and Caddy logs before changing configurations. Do not deliberately interrupt the demonstration environment to test failures.
+
 ## Step 3: Verify infrastructure monitoring
 
 Amazon CloudWatch is used to monitor the AWS infrastructure and provide operational visibility.
@@ -89,6 +100,7 @@ The following table summarizes the verification activities performed during the 
 | GitHub OIDC | Temporary AWS credential authentication | Passed |
 | SSM Run Command | Remote command execution | Passed |
 | Amazon CloudWatch | Infrastructure alarm configuration | Configured |
+| Amazon Athena / AWS Glue Data Catalog | SQL queries over an S3 snapshot | Passed (December 21, 2026) |
 
 The results demonstrate that the primary GamePulse application components have been successfully integrated and deployed on AWS.
 
@@ -119,6 +131,8 @@ The estimate is based on the configured usage assumptions and does not represent
 
 Individual displayed amounts may differ slightly from the calculator total due to rounding.
 
+This is the baseline estimate prepared before the Athena/Glue test; it excludes additional query and catalog costs.
+
 ## Step 6: Evaluate security
 
 The GamePulse deployment implements several security measures:
@@ -131,6 +145,7 @@ The GamePulse deployment implements several security measures:
 - AWS Systems Manager administrative access.
 - GitHub OIDC authentication for the dedicated verification workflow.
 - Internal networking for backend application containers.
+- Public HTTPS, HTTP-to-HTTPS redirection and HSTS through Caddy.
 
 These measures establish a security foundation appropriate for the current project scope.
 
@@ -181,6 +196,19 @@ On December 21, 2026, HTTPS was successfully enabled using DuckDNS, Caddy, and L
 The public website is available at [GamePulse](https://pjgamepulse.duckdns.org).
 
 This solution provides encrypted public access without requiring additional AWS services or paid domain registration.
+
+## Step 10: Verify the team's analytics integration
+
+On December 21, 2026, the team exported 1,000 records from the PostgreSQL `marts.game_summary` table to a 15-column CSV (98,582 bytes) and uploaded it to the S3 prefix `raw/athena/game_summary/`. The `gamepulse_analytics.game_summary` table was registered in AWS Glue Data Catalog and queried in Amazon Athena. Query results were stored under a separate `athena-results/` prefix.
+
+| Verification | Result |
+|---|---|
+| CSV export from RDS | 1,000 records |
+| S3 snapshot upload | Passed |
+| Glue metadata table | Created |
+| Athena queries | Two top-10 queries passed |
+
+This is a manually exported snapshot, not a direct Athena connection to RDS. No Glue crawler or automatic refresh was deployed. This section records team integration; the individual workshop focuses on EC2, RDS and IAM.
 
 ## Conclusion
 

@@ -26,7 +26,7 @@ Quá trình triển khai áp dụng nguyên tắc đặc quyền tối thiểu (
 
 ## Nội dung
 
-- [5.6.1. Cấu hình EC2 IAM Role](5.6.1-configure-ec2-iam-role/)
-- [5.6.2. Cấu hình AWS Systems Manager](5.6.2-configure-aws-systems-manager/)
-- [5.6.3. Cấu hình GitHub OIDC Federation](5.6.3-configure-github-oidc-federation/)
-- [5.6.4. Kiểm tra thực thi lệnh từ xa an toàn](5.6.4-test-secure-remote-execution/)
+- [5.6.1. Cấu hình EC2 IAM Role](5.6.1-ec2-role/)
+- [5.6.2. Cấu hình AWS Systems Manager](5.6.2-ssm/)
+- [5.6.3. Cấu hình GitHub OIDC Federation](5.6.3-oidc/)
+- [5.6.4. Kiểm tra thực thi lệnh từ xa an toàn](5.6.4-test/)

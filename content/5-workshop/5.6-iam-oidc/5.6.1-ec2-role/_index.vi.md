@@ -113,6 +113,15 @@ Mở Amazon S3 Policy tùy chỉnh và kiểm tra cấu hình JSON.
 
 ![S3 Policy giới hạn quyền truy cập của GamePulse](/images/20-ec2-s3-policy.png)
 
+Kiểm tra từ EC2 bằng AWS CLI v2 (không nhập access key dài hạn). Dùng bucket và prefix đã được cấp quyền:
+
+```bash
+aws sts get-caller-identity --region ap-southeast-2
+aws s3 ls "s3://<BUCKET-NAME>/raw/" --region ap-southeast-2
+```
+
+Thay `<BUCKET-NAME>` bằng tên bucket của bạn. Kết quả kỳ vọng là danh tính assumed role và danh sách object trong prefix được cấp quyền; không chụp lại ARN hoặc mã tài khoản thật trong báo cáo công khai.
+
 ## Lưu ý bảo mật
 
 Việc sử dụng EC2 IAM Role cho phép ứng dụng và các AWS SDK được hỗ trợ nhận thông tin xác thực tạm thời thông qua EC2 instance profile.

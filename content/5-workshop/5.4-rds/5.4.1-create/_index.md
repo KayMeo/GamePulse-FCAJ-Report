@@ -48,6 +48,8 @@ The selected instance class provides a cost-effective configuration for the curr
 
 Single-AZ deployment is selected to reduce infrastructure costs. This configuration does not provide the same availability guarantees as a Multi-AZ deployment.
 
+Under **Additional configuration**, set the initial database name to `gamepulse` to match the application's connection strings. Do not recreate an existing database.
+
 ## Step 4: Configure network connectivity
 
 Under **Connectivity**, configure the following:

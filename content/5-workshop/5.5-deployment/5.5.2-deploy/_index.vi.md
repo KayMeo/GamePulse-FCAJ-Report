@@ -30,7 +30,7 @@ Pipeline là workload tùy chọn và không được khởi động trong quá 
 
 ## Bước 2: Tải production container image
 
-Các container image của GamePulse được xây dựng và phân phối lên GitHub Container Registry thông qua GitHub Actions.
+Workflow `deploy.yml` định nghĩa các bước build và push image lên GHCR. Môi trường trình diễn đã xác minh hoạt động của các image được chuẩn bị trên EC2 (gắn tag `ghcr.io/local/...`); quy trình push/pull và triển khai SSH hoàn chỉnh chưa được xác minh end-to-end trong đợt kiểm thử này.
 
 Truy cập thư mục ứng dụng:
 
@@ -45,7 +45,7 @@ docker compose -f docker-compose.prod.yml \
   --env-file .env.prod pull
 ```
 
-Nếu container image ở chế độ private, cần xác thực với GitHub Container Registry trước khi tải.
+Chỉ chạy lệnh pull khi `GHCR_OWNER` trỏ đến image đã được xuất bản và có quyền truy cập; xác thực registry nếu image là private. Với image đã build cục bộ, không pull tag `local`. Sử dụng đúng cấu hình production và image đã chuẩn bị.
 
 ## Bước 3: Khởi động các container ứng dụng
 
@@ -100,6 +100,17 @@ Caddy Gateway định tuyến các yêu cầu đến service nội bộ tương 
 | /admin/ | Frontend quản trị |
 
 Cấu hình này cung cấp một điểm truy cập tập trung cho ứng dụng, đồng thời giữ các cổng backend service bên trong mạng container.
+
+### Bật HTTPS trên gateway
+
+Sau khi cấu hình DNS, Security Group và `DOMAIN` (mục 5.5.1), chỉ khi cần cập nhật cấu hình gateway đang chạy, thực hiện:
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --no-deps --force-recreate gateway
+docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail=100 gateway
+```
+
+Kiểm tra log có thông báo `certificate obtained successfully` khi cấp chứng chỉ lần đầu. Kiểm tra `curl -I https://your-gamepulse.duckdns.org` và chuyển hướng từ HTTP. Không xóa volume chứng chỉ.
 
 ## Bước 6: Tìm hiểu quy trình triển khai
 

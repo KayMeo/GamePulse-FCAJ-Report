@@ -1,5 +1,5 @@
 ﻿---
-title: "3.3. Containerized Deployment on AWS"
+title: "Containerized Deployment on AWS"
 weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
@@ -14,6 +14,9 @@ For smaller projects, Amazon EC2 and Docker Compose offer a practical deployment
 GamePulse uses this architecture to host a web application consisting of multiple backend services, a frontend, and a reverse proxy. Container images are built through GitHub Actions, stored in GitHub Container Registry (GHCR), and deployed to an EC2 instance.
 
 This article describes the deployment architecture, container configuration, automated delivery process, operational verification, and limitations.
+
+
+**Verification scope:** `deploy.yml` defines the GHCR build/push and SSH deployment workflow. The demonstration ran images prepared on EC2; the complete registry build/push/deployment run is not claimed as verified. OIDC/SSM was tested in a separate workflow.
 
 ## 1. Deployment Architecture
 
@@ -44,7 +47,7 @@ The EC2 instance hosts the application services, while PostgreSQL runs separatel
 ```text
                   Internet
                      |
-                   HTTP
+              HTTPS (443)
                      |
                  Amazon EC2
                      |
@@ -62,7 +65,7 @@ The EC2 instance hosts the application services, while PostgreSQL runs separatel
 
 The gateway is the application entry point. Internal backend services do not publish their individual ports directly to the Internet.
 
-**[Screenshot: GamePulse AWS deployment architecture]**
+![GamePulse AWS deployment architecture](/images/gamepulse-aws-architecture.png)
 
 ## 2. Container Image Management
 
@@ -195,7 +198,7 @@ Caddy automatically obtains and manages TLS certificates and redirects HTTP requ
 
 Public verification confirmed HTTP 200 over HTTPS, HTTP 308 redirection, and successful Catalog and Analytics API connectivity.
 
-**[Screenshot: Caddy gateway configuration and application routing]**
+[Caddy gateway configuration](https://github.com/KayMeo/Project-GamePulse/blob/main/Project-GamePulse/gateway/Caddyfile)
 
 ## 5. Production Deployment Process
 
@@ -292,9 +295,11 @@ The production database contained 1,000 restored game records.
 
 The gateway, Catalog, Analytics, and Admin containers were also confirmed to be running.
 
-**[Screenshot: Docker Compose running services]**
+![Docker Compose running services](/images/18-running-containers.png)
 
-**[Screenshot: Successful public application and API endpoint verification]**
+![Successful public application and API endpoint verification](/images/27-gamepulse-website.png)
+
+![API health checks](/images/28-api-health-check.png)
 
 ## 7. Monitoring and Operational Controls
 
@@ -330,7 +335,7 @@ There is no validated multi-instance failover mechanism.
 
 The production RDS database uses Single-AZ deployment and does not provide Multi-AZ automatic failover.
 
-### HTTP Demonstration
+### HTTPS and DNS considerations
 
 Although CloudFront activation was blocked by AWS account restrictions, public HTTPS was successfully implemented using Caddy, DuckDNS and Let's Encrypt without requiring additional AWS services.
 

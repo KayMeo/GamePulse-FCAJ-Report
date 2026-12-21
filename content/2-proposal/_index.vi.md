@@ -53,7 +53,7 @@ Dự án cũng xây dựng nền tảng kỹ thuật có thể tái sử dụng 
 
 ### 3. Kiến trúc giải pháp
 
-<!-- Chèn sơ đồ kiến trúc tổng thể GamePulse tại đây. -->
+![Sơ đồ kiến trúc AWS tổng thể GamePulse](/images/gamepulse-aws-architecture.png)
 
 #### Lớp giao diện
 
@@ -122,6 +122,10 @@ CloudWatch, SNS và AWS Budgets hỗ trợ giám sát tài nguyên, gửi thông
 | Amazon CloudWatch | Giám sát hạ tầng | Theo dõi chỉ số vận hành |
 | Amazon SNS | Thông báo | Gửi cảnh báo hệ thống |
 | AWS Budgets | Theo dõi chi phí | Hỗ trợ kiểm soát ngân sách |
+| AWS Glue Data Catalog | Metadata của dữ liệu trên S3 | Đăng ký database và bảng phục vụ truy vấn SQL |
+| Amazon Athena | Truy vấn SQL trực tiếp trên S3 | Phân tích snapshot dữ liệu mà không cần máy chủ phân tích riêng |
+
+**Cập nhật ngày 21/12/2026:** Nhóm đã kiểm chứng luồng phân tích snapshot từ RDS sang S3, AWS Glue Data Catalog và Amazon Athena. Dữ liệu được xuất thủ công từ `marts.game_summary` (1.000 bản ghi); chưa triển khai crawler hay lịch đồng bộ tự động. Workflow triển khai chính vẫn dùng SSH; OIDC/SSM được kiểm thử riêng.
 
 ### 4. Kế hoạch triển khai kỹ thuật
 
@@ -199,6 +203,10 @@ Chi phí thực tế phụ thuộc vào AWS Region, cấu hình và mức sử d
 AWS Budgets hỗ trợ theo dõi ngân sách, nhưng thông báo ngân sách không đồng nghĩa với việc tự động ngăn chặn mọi chi phí phát sinh.
 
 Các tài nguyên không còn sử dụng cần được dọn dẹp.
+
+![Dự toán AWS Pricing Calculator](/images/gamepulse-aws-cost-estimate.png)
+
+Dự toán hạ tầng cơ sở là **48,09 USD/tháng** trước ưu đãi, không phải hóa đơn thực tế. Các khoản phát sinh từ truy vấn Athena, Glue Data Catalog và mức sử dụng bổ sung chưa được đưa vào dự toán này.
 
 ### 7. Đánh giá rủi ro
 

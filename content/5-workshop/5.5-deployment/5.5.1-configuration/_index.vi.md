@@ -34,6 +34,15 @@ pwd
 
 Thư mục ứng dụng chứa mã nguồn, cấu hình Docker Compose, cấu hình gateway và các file mẫu cấu hình môi trường.
 
+Với một máy chủ mới chưa có mã nguồn, sau khi chuyển sang tài khoản `ubuntu`, clone repository vào thư mục riêng rồi chuyển vào thư mục ứng dụng lồng bên trong:
+
+```bash
+git clone https://github.com/KayMeo/Project-GamePulse.git ~/gamepulse-source
+cd ~/gamepulse-source/Project-GamePulse
+```
+
+Đường dẫn `/home/ubuntu/Project-GamePulse` là thư mục ứng dụng đã được chuẩn bị trong môi trường trình diễn. Nếu dùng đường dẫn clone mới, thực hiện các lệnh tiếp theo tại thư mục thực tế chứa `docker-compose.prod.yml`. Không sao chép đè lên môi trường đang chạy.
+
 ## Bước 2: Chuẩn bị file cấu hình production
 
 GamePulse sử dụng các file cấu hình sau:
@@ -47,7 +56,7 @@ GamePulse sử dụng các file cấu hình sau:
 Đối với lần triển khai mới, tạo file cấu hình production từ file mẫu:
 
 ```bash
-cp .env.prod.example .env.prod
+test -e .env.prod || (umask 077; cp .env.prod.example .env.prod)
 ```
 
 Không ghi đè file cấu hình production đã tồn tại.
@@ -79,6 +88,16 @@ AWS_REGION=ap-southeast-2
 ```
 
 Khi sử dụng Amazon S3 để lưu trữ dữ liệu của data pipeline, cấu hình chế độ lưu trữ và tên bucket tương ứng.
+
+### Cấu hình HTTPS
+
+Tạo tên miền DuckDNS của riêng bạn, trỏ bản ghi DNS về địa chỉ IPv4 công khai của EC2 (ưu tiên Elastic IP nếu đã cấp phát), sau đó thiết lập `DOMAIN` bằng hostname, không thêm `https://` hoặc `:80`.
+
+```env
+DOMAIN=your-gamepulse.duckdns.org
+```
+
+Tên miền trình diễn là `pjgamepulse.duckdns.org`. Cần mở TCP 80 và 443 theo mục 5.3.1. Caddy sử dụng biến DOMAIN để tự động cấu hình TLS; giữ các volume `caddy_data` và `caddy_config` để lưu trạng thái chứng chỉ.
 
 ## Bước 3: Cấu hình kết nối Amazon RDS
 

@@ -82,6 +82,8 @@ pre: "<b>8. </b>"
 40. [Caddy Automatic HTTPS](https://caddyserver.com/docs/automatic-https)
 41. [DuckDNS](https://www.duckdns.org/)
 42. [Let's Encrypt Documentation](https://letsencrypt.org/docs/)
+43. [Amazon Athena – Open CSV SerDe](https://docs.aws.amazon.com/athena/latest/ug/csv-serde.html)
+44. [Amazon Athena – AWS Glue Data Catalog](https://docs.aws.amazon.com/athena/latest/ug/data-sources-glue.html)
 
 GamePulse Repository chứa mã nguồn ứng dụng, cấu hình production Docker Compose, deployment workflow, cấu hình hạ tầng và tài liệu dự án.
 

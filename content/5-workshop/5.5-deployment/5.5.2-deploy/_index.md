@@ -30,7 +30,7 @@ The Pipeline service is an optional workload and is not started by the default p
 
 ## Step 2: Retrieve production container images
 
-The GamePulse container images are built and published to GitHub Container Registry through GitHub Actions.
+`deploy.yml` defines the GHCR build and push process. The running demonstration was verified using prepared images on EC2 (tagged `ghcr.io/local/...`); the complete registry push/pull and SSH deployment sequence was not verified end-to-end in this test.
 
 Navigate to the application directory:
 
@@ -45,7 +45,7 @@ docker compose -f docker-compose.prod.yml \
   --env-file .env.prod pull
 ```
 
-If the container images are private, authentication to GitHub Container Registry is required.
+Run pull only when `GHCR_OWNER` points to published, accessible images; authenticate if they are private. For locally prepared images, do not attempt to pull the `local` tag. Use the actual production configuration and prepared images.
 
 ## Step 3: Start the application containers
 
@@ -100,6 +100,17 @@ The Caddy gateway routes incoming requests to the appropriate internal applicati
 | /admin/ | Administration frontend |
 
 This configuration provides a centralized application entry point while keeping backend service ports internal to the container network.
+
+### Enable gateway HTTPS
+
+After configuring DNS, security groups and `DOMAIN` (Section 5.5.1), recreate only the gateway when an existing gateway configuration needs to be updated:
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --no-deps --force-recreate gateway
+docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail=100 gateway
+```
+
+On initial issuance, check the log for `certificate obtained successfully`. Test `curl -I https://your-gamepulse.duckdns.org` and the redirect from HTTP. Do not remove certificate volumes.
 
 ## Step 6: Understand the deployment workflow
 

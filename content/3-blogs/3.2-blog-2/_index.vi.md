@@ -1,5 +1,5 @@
 ﻿---
-title: "3.2. Bảo mật CI/CD với GitHub OIDC"
+title: "Bảo mật CI/CD với GitHub OIDC"
 weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
@@ -97,7 +97,7 @@ Amazon EC2
 
 Cơ chế này giúp workflow xác thực với AWS mà không cần lưu AWS access key dài hạn trong GitHub Actions.
 
-**[Ảnh minh họa: AWS IAM Identity provider cấu hình GitHub OIDC]**
+![AWS IAM Identity provider cấu hình GitHub OIDC](/images/22-github-oidc-provider.png)
 
 ## 4. Cấu hình IAM Trust Policy
 
@@ -142,7 +142,7 @@ Trust policy không tự cấp quyền chạy SSM command hoặc truy cập các
 
 Đối với remote execution, quyền nên được giới hạn theo managed instance, SSM document và các thao tác cần thiết trong phạm vi IAM hỗ trợ.
 
-**[Ảnh minh họa: IAM role trust relationship, đã che thông tin định danh nhạy cảm]**
+![IAM role trust relationship, đã che thông tin định danh nhạy cảm](/images/24-github-oidc-trust-policy.png)
 
 ## 5. Cấu hình GitHub Actions sử dụng OIDC
 
@@ -240,9 +240,9 @@ Việc Run Command thành công cho thấy workflow có thể xác thực với 
 
 Tuy nhiên, kết quả này chưa chứng minh toàn bộ quy trình production deployment đã chuyển sang SSM.
 
-**[Ảnh minh họa: GitHub Actions OIDC test workflow chạy thành công]**
+![GitHub Actions OIDC test workflow chạy thành công](/images/25-github-oidc-authentication.png)
 
-**[Ảnh minh họa: Kết quả thực thi lệnh trên AWS Systems Manager]**
+![Kết quả thực thi lệnh trên AWS Systems Manager](/images/26-ssm-remote-execution.png)
 
 ## 7. Workflow triển khai hiện tại
 

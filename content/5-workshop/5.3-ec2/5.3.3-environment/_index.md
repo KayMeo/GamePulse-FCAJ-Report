@@ -82,6 +82,14 @@ git --version
 
 Docker Compose is used to manage the GamePulse gateway, backend APIs and optional data collection pipeline.
 
+If Session Manager starts as `ssm-user`, add the trusted `ubuntu` deployment account to the Docker group if needed and start a fresh login shell. Docker group membership grants root-equivalent privileges; restrict it to trusted administrators.
+
+```bash
+sudo usermod -aG docker ubuntu
+sudo -iu ubuntu
+docker ps
+```
+
 ### 4. Configure swap memory
 
 The t3.small instance provides 2 GiB of RAM. An additional 2 GiB swap file is configured to reduce the risk of memory exhaustion during temporary workload peaks.

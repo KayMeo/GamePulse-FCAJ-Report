@@ -26,5 +26,5 @@ This architecture separates application deployment from database infrastructure 
 
 ## Content
 
-- [5.5.1. Prepare Production Configuration](5.5.1-prepare-production-configuration/)
-- [5.5.2. Deploy and Verify Containers](5.5.2-deploy-and-verify-containers/)
+- [5.5.1. Prepare Production Configuration](5.5.1-configuration/)
+- [5.5.2. Deploy and Verify Containers](5.5.2-deploy/)

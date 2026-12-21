@@ -26,6 +26,6 @@ The RDS instance is deployed within the same VPC as the application server, with
 
 ## Content
 
-- [5.4.1. Create a PostgreSQL Database](5.4.1-create-a-postgresql-database/)
-- [5.4.2. Configure Database Connectivity](5.4.2-configure-database-connectivity/)
-- [5.4.3. Verify Database Access](5.4.3-verify-database-access/)
+- [5.4.1. Create a PostgreSQL Database](5.4.1-create/)
+- [5.4.2. Configure Database Connectivity](5.4.2-connectivity/)
+- [5.4.3. Verify Database Access](5.4.3-verification/)

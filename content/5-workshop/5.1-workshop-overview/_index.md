@@ -35,8 +35,14 @@ The architecture is deployed in the Asia Pacific (Sydney) Region (ap-southeast-2
 | Amazon CloudWatch | Monitors infrastructure metrics and alarms. |
 | Amazon SNS | Delivers operational notifications. |
 | AWS Budgets | Supports cost monitoring and budget alerts. |
+| AWS Glue Data Catalog | Stores table metadata for snapshots in Amazon S3. |
+| Amazon Athena | Queries snapshot data in S3 using SQL. |
 | GitHub Actions | Automates application validation, image builds, and deployment. |
 | GitHub Container Registry | Stores application container images. |
+
+### Individual report scope
+
+This report focuses on Amazon EC2, Amazon RDS and AWS IAM, with their supporting networking, deployment and management configurations. The diagram represents the overall team project, including the additional analytics path verified on December 21, 2026: a 1,000-game PostgreSQL snapshot exported to S3, registered in Glue Data Catalog and queried with Athena. Athena does not connect directly to RDS in this implementation, and snapshot refresh is not automated.
 
 ## Application architecture
 
@@ -56,7 +62,7 @@ Backend services communicate with Amazon RDS through PostgreSQL connections on T
 
 ## Deployment and security
 
-The existing deployment workflow uses GitHub Actions to build container images, publish them to GitHub Container Registry, and deploy the application to EC2 through SSH.
+The `deploy.yml` workflow defines image builds, publishing to GitHub Container Registry, and EC2 updates through SSH. The demonstration was verified with images prepared on EC2; the complete deployment workflow is not claimed as verified end-to-end.
 
 A separate GitHub Actions workflow verifies AWS authentication through OpenID Connect (OIDC) and remote command execution through AWS Systems Manager.
 
@@ -82,6 +88,8 @@ The estimate assumes continuous operation for approximately 730 hours per month,
 The total is taken directly from AWS Pricing Calculator. Minor differences between individual costs and the total may occur due to rounding.
 
 This estimate excludes promotional credits, discounts, additional monitoring charges, notification charges, and other usage-dependent costs.
+
+The baseline estimate predates the Athena/Glue verification and excludes any resulting Athena query or Glue Data Catalog charges.
 
 ## Workshop objectives
 

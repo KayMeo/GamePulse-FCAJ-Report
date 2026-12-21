@@ -37,8 +37,14 @@ Hệ thống được triển khai tại khu vực Asia Pacific (Sydney), với 
 | Amazon CloudWatch | Giám sát các chỉ số và cảnh báo của hạ tầng. |
 | Amazon SNS | Gửi thông báo liên quan đến hoạt động hệ thống. |
 | AWS Budgets | Hỗ trợ theo dõi chi phí và cảnh báo ngân sách. |
+| AWS Glue Data Catalog | Lưu metadata bảng dữ liệu snapshot trên Amazon S3. |
+| Amazon Athena | Truy vấn SQL trên dữ liệu snapshot trong S3. |
 | GitHub Actions | Tự động hóa kiểm tra, xây dựng image và triển khai ứng dụng. |
 | GitHub Container Registry | Lưu trữ các container image của ứng dụng. |
+
+### Phạm vi báo cáo cá nhân
+
+Báo cáo tập trung phân tích Amazon EC2, Amazon RDS và AWS IAM, cùng các cấu hình mạng, triển khai và quản trị liên quan. Kiến trúc trên mô tả toàn bộ dự án nhóm, bao gồm các dịch vụ hỗ trợ và luồng phân tích bổ sung đã kiểm chứng ngày 21/12/2026: xuất snapshot 1.000 game từ PostgreSQL sang S3, đăng ký bảng Glue Data Catalog và truy vấn Athena. Luồng này không phải kết nối trực tiếp của Athena vào RDS và chưa được tự động hóa.
 
 ## Kiến trúc ứng dụng
 
@@ -58,7 +64,7 @@ Các dịch vụ backend kết nối với Amazon RDS thông qua giao thức Pos
 
 ## Triển khai và bảo mật
 
-Quy trình triển khai hiện tại sử dụng GitHub Actions để xây dựng container image, đưa image lên GitHub Container Registry và triển khai ứng dụng lên EC2 thông qua SSH.
+Workflow `deploy.yml` định nghĩa quy trình build image, push lên GitHub Container Registry và cập nhật EC2 thông qua SSH. Môi trường demo được xác minh với các image đã chuẩn bị trên EC2; không khẳng định toàn bộ workflow triển khai đã chạy thành công end-to-end.
 
 Một workflow riêng biệt được sử dụng để kiểm chứng khả năng xác thực AWS thông qua OpenID Connect (OIDC) và thực thi lệnh từ xa bằng AWS Systems Manager.
 
@@ -84,6 +90,8 @@ Dự toán giả định hệ thống hoạt động liên tục khoảng 730 gi
 Tổng chi phí được lấy trực tiếp từ AWS Pricing Calculator. Chênh lệch nhỏ giữa tổng chi phí và các khoản riêng lẻ có thể xuất phát từ việc làm tròn số.
 
 Dự toán chưa bao gồm AWS Credits, các chương trình giảm giá, chi phí giám sát bổ sung, thông báo và những khoản phí phát sinh tùy theo mức sử dụng thực tế.
+
+Dự toán cơ sở được lập trước thử nghiệm Athena/Glue và chưa bao gồm chi phí truy vấn Athena hay Glue Data Catalog phát sinh.
 
 ## Mục tiêu workshop
 

@@ -1,5 +1,5 @@
 ﻿---
-title: "3.2. Secure CI/CD with GitHub OIDC"
+title: "Secure CI/CD with GitHub OIDC"
 weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
@@ -97,7 +97,7 @@ Amazon EC2
 
 This approach removes the need to store long-lived AWS access keys in GitHub Actions for the federated workflow.
 
-**[Screenshot: AWS IAM Identity provider for GitHub OIDC]**
+![AWS IAM Identity provider for GitHub OIDC](/images/22-github-oidc-provider.png)
 
 ## 4. IAM Trust Policy
 
@@ -140,7 +140,7 @@ The IAM role must also have a separate permissions policy defining which AWS ope
 
 For secure remote execution, permissions should be limited to the required managed instances, SSM documents, and command operations whenever supported by the relevant IAM resources and conditions.
 
-**[Screenshot: IAM role trust relationship with sensitive identifiers hidden]**
+![IAM role trust relationship with sensitive identifiers hidden](/images/24-github-oidc-trust-policy.png)
 
 ## 5. Configuring GitHub Actions for OIDC
 
@@ -238,9 +238,9 @@ Successful Run Command execution demonstrates that the workflow can authenticate
 
 It does not prove that every production deployment step has been migrated to SSM.
 
-**[Screenshot: GitHub Actions OIDC test workflow completed successfully]**
+![GitHub Actions OIDC test workflow completed successfully](/images/25-github-oidc-authentication.png)
 
-**[Screenshot: AWS Systems Manager command execution result]**
+![AWS Systems Manager command execution result](/images/26-ssm-remote-execution.png)
 
 ## 7. Current Deployment Workflow
 

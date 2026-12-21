@@ -1,5 +1,5 @@
 ﻿---
-title: "3.3. Triển khai ứng dụng container trên AWS"
+title: "Triển khai ứng dụng container trên AWS"
 weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
@@ -14,6 +14,9 @@ Containerization cung cấp phương pháp đóng gói và triển khai ứng d�
 GamePulse áp dụng kiến trúc này để vận hành ứng dụng web gồm nhiều backend service, frontend và reverse proxy. Container image được build bằng GitHub Actions, lưu trữ trên GitHub Container Registry (GHCR) và triển khai tới EC2.
 
 Bài viết trình bày kiến trúc container, cấu hình triển khai, quy trình tự động hóa, kiểm tra vận hành và những hạn chế của hệ thống.
+
+
+**Phạm vi xác minh:** `deploy.yml` định nghĩa build/push GHCR và triển khai SSH. Môi trường trình diễn chạy các image đã chuẩn bị trên EC2; không khẳng định toàn bộ workflow build/push/deploy đã chạy end-to-end thành công. OIDC/SSM được kiểm thử bằng workflow riêng.
 
 ## 1. Kiến trúc triển khai
 
@@ -44,7 +47,7 @@ EC2 chạy các application service, còn PostgreSQL hoạt động độc lập
 ```text
                   Internet
                      |
-                   HTTP
+              HTTPS (443)
                      |
                  Amazon EC2
                      |
@@ -62,7 +65,7 @@ EC2 chạy các application service, còn PostgreSQL hoạt động độc lập
 
 Gateway đóng vai trò điểm truy cập ứng dụng. Các backend service không công khai trực tiếp cổng riêng ra Internet.
 
-**[Ảnh minh họa: Kiến trúc triển khai GamePulse trên AWS]**
+![Kiến trúc triển khai GamePulse trên AWS](/images/gamepulse-aws-architecture.png)
 
 ## 2. Quản lý Container Image
 
@@ -290,9 +293,11 @@ Production database đã có 1.000 bản ghi trò chơi được khôi phục.
 
 Các container gateway, Catalog, Analytics và Admin cũng đã được xác nhận đang chạy.
 
-**[Ảnh minh họa: Trạng thái Docker Compose services]**
+![Trạng thái Docker Compose services](/images/18-running-containers.png)
 
-**[Ảnh minh họa: Website và API endpoint hoạt động thành công]**
+![Website và API endpoint hoạt động thành công](/images/27-gamepulse-website.png)
+
+![Kiểm tra API](/images/28-api-health-check.png)
 
 ## 7. Monitoring và kiểm soát vận hành
 
@@ -328,7 +333,7 @@ Chưa có cơ chế multi-instance failover được xác minh.
 
 Production RDS sử dụng Single-AZ và không có cơ chế tự động failover Multi-AZ.
 
-### HTTP Demo
+### HTTPS và DNS
 
 
 Mặc dù việc kích hoạt CloudFront bị giới hạn bởi AWS account, HTTPS công khai đã được triển khai thành công bằng Caddy, DuckDNS và Let's Encrypt mà không cần bổ sung dịch vụ AWS.

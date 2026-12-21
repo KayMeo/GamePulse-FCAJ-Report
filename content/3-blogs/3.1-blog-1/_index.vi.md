@@ -1,5 +1,5 @@
 ﻿---
-title: "3.1. Amazon RDS và cô lập mạng"
+title: "Amazon RDS và cô lập mạng"
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
@@ -34,7 +34,7 @@ Application gateway được phép truy cập từ Internet, trong khi RDS đư�
 ```text
                  Internet
                     |
-                 HTTP :80
+                 HTTPS :443 (HTTP :80 redirects)
                     |
                Amazon EC2
               Caddy Gateway
@@ -53,7 +53,7 @@ Application gateway được phép truy cập từ Internet, trong khi RDS đư�
 
 Chỉ gateway cần tiếp nhận lưu lượng ứng dụng từ Internet. Các backend service kết nối đến PostgreSQL thông qua hệ thống mạng VPC.
 
-**[Ảnh minh họa: Sơ đồ kiến trúc AWS thể hiện EC2 công khai và RDS kết nối riêng tư]**
+![Sơ đồ kiến trúc AWS thể hiện EC2 công khai và RDS kết nối riêng tư](/images/gamepulse-aws-architecture.png)
 
 ## 2. Cô lập mạng với Amazon VPC
 
@@ -85,7 +85,7 @@ Security Group của EC2 cho phép người dùng truy cập ứng dụng thông
 
 | Giao thức | Cổng | Nguồn | Mục đích |
 |---|---|---|---|
-| TCP | 80 | 0.0.0.0/0 | HTTP demo |
+| TCP | 80 | 0.0.0.0/0 | Chuyển hướng HTTP / xác thực ACME |
 | TCP | 443 | 0.0.0.0/0 | Truy cập HTTPS công khai |
 | TCP | 22 | IP quản trị được giới hạn, nếu cần SSH | Quản trị máy chủ |
 
@@ -110,9 +110,11 @@ Source: 0.0.0.0/0
 
 Quy tắc này cho phép các nguồn có khả năng kết nối mạng tiếp cận database, tùy thuộc vào các lớp bảo vệ và xác thực còn lại.
 
-**[Ảnh minh họa: Inbound rules của EC2 Security Group]**
+![Inbound rules của EC2 Security Group](/images/04-ec2-security-group.png)
 
-**[Ảnh minh họa: RDS Security Group chỉ cho phép TCP 5432 từ EC2 Security Group]**
+Ảnh ghi nhận cấu hình ban đầu, trước khi bổ sung HTTPS ngày 21/12/2026.
+
+![RDS Security Group chỉ cho phép TCP 5432 từ EC2 Security Group](/images/05-rds-security-group.png)
 
 ## 4. Kết nối PostgreSQL riêng tư
 
@@ -183,9 +185,9 @@ Database production của GamePulse đã được khôi phục với 1.000 bản
 
 Kết quả cho thấy ứng dụng vẫn có thể hoạt động bình thường mà không cần công khai kết nối RDS ra Internet.
 
-**[Ảnh minh họa: Connectivity & security của RDS]**
+![Connectivity & security của RDS](/images/14-rds-connectivity.png)
 
-**[Ảnh minh họa: Health check hoặc truy vấn database thành công, đã che thông tin nhạy cảm]**
+![Health check hoặc truy vấn database thành công, đã che thông tin nhạy cảm](/images/16-rds-data-verification.png)
 
 ## 7. Hạn chế và bài học
 

@@ -72,11 +72,12 @@ A NAT Gateway is not required for the reference architecture.
 | Type | Protocol | Port | Source |
 |---|---|---:|---|
 | HTTP | TCP | 80 | 0.0.0.0/0 |
+| HTTPS | TCP | 443 | 0.0.0.0/0 |
 | SSH | TCP | 22 | Authorized sources only |
 
 ![EC2 Security Group](/images/04-ec2-security-group.png)
 
-HTTP access allows users to access the GamePulse website.
+TCP 80 supports HTTP redirects and domain validation when required; TCP 443 serves the public website over HTTPS. The screenshot records the initial setup; HTTPS was added during the Caddy and DuckDNS configuration on December 21, 2026.
 
 SSH access is used for initial server configuration and the existing deployment workflow. Access should be restricted wherever possible.
 
@@ -109,7 +110,7 @@ Before proceeding, verify that:
 
 - The EC2 and RDS resources use the same VPC.
 - The public subnet has a route to the Internet Gateway.
-- The EC2 Security Group permits HTTP access.
+- The EC2 Security Group permits HTTP (TCP 80) and HTTPS (TCP 443).
 - Administrative SSH access is appropriately restricted.
 - The RDS Security Group permits PostgreSQL connections from the EC2 Security Group.
 - PostgreSQL port 5432 is not publicly exposed.

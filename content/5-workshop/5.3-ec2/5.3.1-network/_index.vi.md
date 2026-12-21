@@ -72,11 +72,12 @@ Kiến trúc tham chiếu không yêu cầu sử dụng NAT Gateway.
 | Type | Protocol | Port | Source |
 |---|---|---:|---|
 | HTTP | TCP | 80 | 0.0.0.0/0 |
+| HTTPS | TCP | 443 | 0.0.0.0/0 |
 | SSH | TCP | 22 | Các nguồn được cấp quyền |
 
 ![Security Group của EC2](/images/04-ec2-security-group.png)
 
-Quy tắc HTTP cho phép người dùng truy cập website GamePulse.
+Cổng TCP 80 phục vụ chuyển hướng HTTP và xác thực tên miền khi cần; TCP 443 phục vụ website qua HTTPS. Ảnh trên ghi nhận cấu hình ban đầu; quy tắc HTTPS được bổ sung khi triển khai Caddy và DuckDNS ngày 21/12/2026.
 
 Quyền truy cập SSH được sử dụng để cấu hình máy chủ ban đầu và phục vụ quy trình triển khai hiện tại. Nguồn truy cập cần được giới hạn trong phạm vi phù hợp.
 
@@ -109,7 +110,7 @@ Trước khi tiếp tục, cần đảm bảo:
 
 - EC2 và RDS sử dụng cùng một VPC.
 - Public subnet có tuyến đường đến Internet Gateway.
-- Security Group của EC2 cho phép truy cập HTTP.
+- Security Group của EC2 cho phép HTTP (TCP 80) và HTTPS (TCP 443).
 - Quyền truy cập quản trị bằng SSH được giới hạn phù hợp.
 - Security Group của RDS cho phép kết nối PostgreSQL từ Security Group của EC2.
 - Cổng PostgreSQL 5432 không được mở công khai.

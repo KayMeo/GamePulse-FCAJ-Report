@@ -26,7 +26,7 @@ The implementation follows the principle of least privilege by assigning permiss
 
 ## Content
 
-- [5.6.1. Configure EC2 IAM Role](5.6.1-configure-ec2-iam-role/)
-- [5.6.2. Configure AWS Systems Manager](5.6.2-configure-aws-systems-manager/)
-- [5.6.3. Configure GitHub OIDC Federation](5.6.3-configure-github-oidc-federation/)
-- [5.6.4. Test Secure Remote Execution](5.6.4-test-secure-remote-execution/)
+- [5.6.1. Configure EC2 IAM Role](5.6.1-ec2-role/)
+- [5.6.2. Configure AWS Systems Manager](5.6.2-ssm/)
+- [5.6.3. Configure GitHub OIDC Federation](5.6.3-oidc/)
+- [5.6.4. Test Secure Remote Execution](5.6.4-test/)

@@ -5,6 +5,8 @@ chapter: false
 pre: " <b>1.11. </b> "
 ---
 
+> Kế hoạch tuần 11 (26/12/2026 – 01/01/2027), chưa phải kết quả thực hiện tại thời điểm cập nhật 21/12/2026.
+
 ### Mục tiêu tuần 11:
 
 - Hoàn thiện báo cáo thực tập cá nhân.

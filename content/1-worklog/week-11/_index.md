@@ -5,6 +5,8 @@ chapter: false
 pre: " <b>1.11. </b> "
 ---
 
+> Planned activities for Week 11 (December 26, 2026 – January 1, 2027), not completed results as of December 21, 2026.
+
 ### Week 11 Objectives:
 
 - Finalize the individual internship report.
