@@ -102,4 +102,4 @@ This architecture is intended for a small-scale demonstration environment.
 
 The deployment uses a single EC2 instance and a Single-AZ RDS database. Therefore, it does not provide automatic application scaling or high availability.
 
-The demonstration website uses HTTP access. Production environments should implement HTTPS and additional security and availability controls.
+The demonstration website is accessible over HTTPS at https://pjgamepulse.duckdns.org. Caddy provides automatic TLS certificate management through Let's Encrypt, while DuckDNS provides domain resolution. Additional security and availability controls remain potential production improvements.

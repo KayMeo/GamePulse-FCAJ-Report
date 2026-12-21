@@ -104,4 +104,4 @@ Kiến trúc hiện tại hướng đến môi trường trình diễn ứng d�
 
 Hệ thống sử dụng một EC2 instance và cơ sở dữ liệu RDS Single-AZ, do đó chưa cung cấp khả năng tự động mở rộng hoặc tính sẵn sàng cao.
 
-Website trình diễn sử dụng giao thức HTTP. Đối với môi trường production thực tế, cần triển khai HTTPS cùng các cơ chế bảo mật và đảm bảo tính sẵn sàng bổ sung.
+Website trình diễn có thể truy cập qua HTTPS tại https://pjgamepulse.duckdns.org. Caddy tự động quản lý chứng chỉ TLS thông qua Let's Encrypt, trong khi DuckDNS cung cấp khả năng phân giải tên miền. Các cơ chế bảo mật và đảm bảo tính sẵn sàng bổ sung vẫn là hướng cải tiến trong tương lai.

@@ -86,7 +86,7 @@ The EC2 Security Group permits application traffic through the public gateway.
 | Protocol | Port | Source | Purpose |
 |---|---|---|---|
 | TCP | 80 | 0.0.0.0/0 | HTTP demonstration |
-| TCP | 443 | As configured | Reserved for HTTPS |
+| TCP | 443 | 0.0.0.0/0 | Public HTTPS access |
 | TCP | 22 | Restricted administrator IP, if SSH is required | Administration |
 
 SSH access should never be permanently opened to all Internet addresses. AWS Systems Manager Session Manager offers an alternative that does not require an inbound SSH port.

@@ -80,6 +80,12 @@ Dựa trên kinh nghiệm của bản thân, tôi có một số lời khuyên d
 - Chủ động phối hợp với các thành viên trong nhóm khi thực hiện dự án.
 - Áp dụng những kiến thức đã học thông qua một dự án thực tế hoàn chỉnh.
 
+## Mức độ hài lòng và giới thiệu chương trình
+
+Tôi hài lòng với trải nghiệm của mình tại chương trình AWS First Cloud Journey. Sự kết hợp giữa tài liệu học tập, workshop thực hành, hoạt động cộng đồng và dự án thực tế đã mang đến nhiều cơ hội phát triển kỹ năng chuyên môn.
+
+Tôi sẽ giới thiệu chương trình này cho bạn bè và các sinh viên quan tâm đến điện toán đám mây, kỹ thuật phần mềm và DevOps, đặc biệt là những người mong muốn tích lũy kinh nghiệm thực hành với các dịch vụ AWS thay vì chỉ học kiến thức lý thuyết.
+
 ## Lời cảm ơn
 
 Tôi xin gửi lời cảm ơn đến ban tổ chức, các mentor và cộng đồng AWS First Cloud Journey đã cung cấp tài liệu học tập cũng như cơ hội phát triển kỹ năng điện toán đám mây thực tế.

@@ -82,6 +82,19 @@ I also learned that successful cloud deployment requires more than simply launch
 
 These assessments reflect my current practical experience and are not intended to represent formal AWS certifications.
 
+## Personal Performance Assessment
+
+| Assessment Criteria | Rating | Comments |
+|---|---|---|
+| Technical knowledge | Good | Developed practical knowledge of AWS infrastructure, security, and application deployment. |
+| Learning ability | Very good | Independently explored technical documentation and applied new knowledge to the project. |
+| Proactiveness | Very good | Actively investigated technical issues and proposed practical solutions. |
+| Discipline | Good | Maintained responsibility for assigned tasks and project milestones. |
+| Communication | Good | Communicated technical requirements and deployment issues with team members. |
+| Teamwork | Good | Collaborated with team members during application development and integration. |
+| Problem-solving | Very good | Resolved infrastructure, database connectivity, and deployment issues. |
+| Project contribution | Very good | Contributed to application development, AWS infrastructure, deployment, security configuration, and system verification. |
+
 ## Challenges and lessons learned
 
 During the project, I encountered challenges related to infrastructure configuration, database connectivity, application integration, and deployment security.

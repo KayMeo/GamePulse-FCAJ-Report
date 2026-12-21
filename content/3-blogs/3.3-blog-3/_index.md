@@ -189,9 +189,11 @@ Caddy also serves the public frontend and Admin UI from files included in the ga
 
 This design avoids exposing individual backend service ports publicly.
 
-The production Caddy configuration contains HTTPS-related capabilities. However, the verified AWS demonstration was accessed over HTTP, and the intended CloudFront activation could not be completed because of AWS account restrictions.
+On December 21, 2026, HTTPS was successfully enabled using DuckDNS, Caddy and Let's Encrypt. The DuckDNS domain points to the public IPv4 address of the EC2 instance.
 
-Therefore, HTTPS availability must not be assumed solely from the presence of HTTPS configuration.
+Caddy automatically obtains and manages TLS certificates and redirects HTTP requests to HTTPS. The production website is available at https://pjgamepulse.duckdns.org.
+
+Public verification confirmed HTTP 200 over HTTPS, HTTP 308 redirection, and successful Catalog and Analytics API connectivity.
 
 **[Screenshot: Caddy gateway configuration and application routing]**
 
@@ -276,12 +278,11 @@ HTTP endpoint checks should verify both service availability and gateway routing
 For example:
 
 ```bash
-curl -i http://YOUR_PUBLIC_HOST/api/catalog/health
+curl -i https://pjgamepulse.duckdns.org/api/catalog/health
 
-curl -i http://YOUR_PUBLIC_HOST/api/analytics/health
+curl -i https://pjgamepulse.duckdns.org/api/analytics/health
 ```
 
-Replace `YOUR_PUBLIC_HOST` with the deployed application's hostname or IP address.
 
 An HTTP 200 response indicates that the requested endpoint is responding successfully. Additional functional checks are necessary to establish correct application behavior.
 
@@ -331,9 +332,7 @@ The production RDS database uses Single-AZ deployment and does not provide Multi
 
 ### HTTP Demonstration
 
-The verified public demonstration uses HTTP.
-
-HTTPS was not fully activated in the tested public deployment, and CloudFront activation was blocked by account restrictions.
+Although CloudFront activation was blocked by AWS account restrictions, public HTTPS was successfully implemented using Caddy, DuckDNS and Let's Encrypt without requiring additional AWS services.
 
 ### Deployment Reproducibility
 
@@ -357,7 +356,7 @@ The deployment verification confirmed that the core application services and pub
 
 At the same time, the project highlights the difference between a successful demonstration and a production-grade highly available system.
 
-Future improvements should focus on verified HTTPS, stronger deployment authentication, immutable releases, database recovery testing, and infrastructure availability.
+Future improvements should focus on stronger deployment authentication, immutable releases, database recovery testing, and infrastructure availability.
 
 ## References
 

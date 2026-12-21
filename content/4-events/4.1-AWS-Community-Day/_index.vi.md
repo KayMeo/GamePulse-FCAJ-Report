@@ -7,6 +7,14 @@ pre: " <b>4.1. </b> "
 
 ## AWS Community Day Vietnam 2026
 
+### Thông tin sự kiện
+
+- **Ngày:** Thứ Bảy, 21/11/2026
+- **Thời gian:** 08:30 – 17:00
+- **Địa điểm:** Hội trường A1 – Trường Đại học Hà Nội (HANU), Km9, đường Nguyễn Trãi, phường Đại Mỗ, Hà Nội.
+- **Vai trò:** Người tham dự
+- **Mục đích:** Lắng nghe chia sẻ từ các anh chị đi trước, mở rộng mối quan hệ và tìm hiểu định hướng phát triển nghề nghiệp trong cộng đồng AWS.
+
 ### Trải nghiệm cá nhân
 
 Trong quá trình thực tập, tôi có cơ hội tham gia sự kiện AWS Community Day Vietnam 2026.

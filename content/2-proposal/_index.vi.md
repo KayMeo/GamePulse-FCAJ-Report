@@ -233,7 +233,7 @@ Kiến trúc ban đầu ưu tiên khả năng triển khai, tính ổn định v
 
 Trong tương lai, hệ thống có thể được nâng cấp:
 
-- HTTPS và phân phối nội dung bằng Amazon CloudFront.
+- Phân phối và lưu đệm nội dung bằng Amazon CloudFront trong tương lai. HTTPS hiện đã được triển khai bằng Caddy và Let's Encrypt.
 - Xác minh chứng chỉ TLS của cơ sở dữ liệu.
 - Tách tài nguyên xử lý dữ liệu khỏi ứng dụng.
 - Load Balancing và mở rộng nhiều instance.

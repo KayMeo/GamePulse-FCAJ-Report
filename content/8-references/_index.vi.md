@@ -79,6 +79,9 @@ pre: "<b>8. </b>"
 ## Mã nguồn dự án
 
 39. [GamePulse – GitHub Repository](https://github.com/KayMeo/Project-GamePulse)
+40. [Caddy Automatic HTTPS](https://caddyserver.com/docs/automatic-https)
+41. [DuckDNS](https://www.duckdns.org/)
+42. [Let's Encrypt Documentation](https://letsencrypt.org/docs/)
 
 GamePulse Repository chứa mã nguồn ứng dụng, cấu hình production Docker Compose, deployment workflow, cấu hình hạ tầng và tài liệu dự án.
 

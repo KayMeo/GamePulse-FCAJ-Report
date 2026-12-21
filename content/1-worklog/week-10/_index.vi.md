@@ -29,6 +29,7 @@ pre: " <b>1.10. </b> "
 | 10 | Chuẩn bị blog kỹ thuật và tài liệu workshop song ngữ | 19/12/2026 | 20/12/2026 | [FCAJ Workshop Sample](https://workshop-sample.awsfcaj.com/) |
 | 11 | Rà soát bảo mật hạ tầng, cấu hình tài nguyên và các hướng cải tiến | 21/12/2026 | 23/12/2026 (Dự kiến) | [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) |
 | 12 | Rà soát tài liệu kỹ thuật, ảnh minh chứng và nội dung trình diễn | 24/12/2026 | 25/12/2026 (Dự kiến) | [FCAJ Workshop Sample](https://workshop-sample.awsfcaj.com/) |
+| 13 | Cấu hình DuckDNS, triển khai HTTPS tự động bằng Caddy và Let's Encrypt, xác minh kết nối API công khai | 21/12/2026 | 21/12/2026 | [Caddy Automatic HTTPS](https://caddyserver.com/docs/automatic-https) |
 
 ### Kết quả đạt được trong tuần 10:
 

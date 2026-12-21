@@ -86,7 +86,7 @@ Security Group của EC2 cho phép người dùng truy cập ứng dụng thông
 | Giao thức | Cổng | Nguồn | Mục đích |
 |---|---|---|---|
 | TCP | 80 | 0.0.0.0/0 | HTTP demo |
-| TCP | 443 | Theo cấu hình | Dành cho HTTPS |
+| TCP | 443 | 0.0.0.0/0 | Truy cập HTTPS công khai |
 | TCP | 22 | IP quản trị được giới hạn, nếu cần SSH | Quản trị máy chủ |
 
 Không nên mở SSH cho toàn bộ Internet trong thời gian dài. AWS Systems Manager Session Manager cung cấp một phương án quản trị không yêu cầu mở cổng SSH inbound.

@@ -247,7 +247,7 @@ The initial architecture prioritizes functionality, reproducibility, and cost ef
 
 Future improvements may include:
 
-- HTTPS and content delivery through Amazon CloudFront.
+- Content delivery and caching through Amazon CloudFront as a potential future improvement. HTTPS is currently provided by Caddy and Let's Encrypt.
 - Verified database TLS certificates.
 - Independent scaling of application and data processing workloads.
 - Load balancing and multi-instance deployment.

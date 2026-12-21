@@ -189,11 +189,11 @@ Caddy còn phục vụ public frontend và Admin UI từ các file được đó
 
 Thiết kế này tránh việc công khai từng backend service port ra Internet.
 
-File cấu hình Caddy production có hỗ trợ các tính năng liên quan HTTPS. Tuy nhiên, bản demo AWS đã xác minh được truy cập qua HTTP. Việc kích hoạt CloudFront không hoàn tất do giới hạn AWS account.
+Ngày 21/12/2026, HTTPS đã được triển khai thành công bằng DuckDNS, Caddy và Let's Encrypt. Tên miền DuckDNS được trỏ về địa chỉ IPv4 công khai của EC2 instance.
 
-Vì vậy, không thể kết luận HTTPS đã hoạt động chỉ dựa vào sự tồn tại của cấu hình HTTPS.
+Caddy tự động cấp phát, quản lý chứng chỉ TLS và chuyển hướng các yêu cầu HTTP sang HTTPS. Website production có thể truy cập tại https://pjgamepulse.duckdns.org.
 
-**[Ảnh minh họa: Cấu hình Caddy gateway và API routing]**
+Kết quả kiểm thử công khai xác nhận HTTPS trả về mã 200, HTTP chuyển hướng với mã 308 và các API Catalog, Analytics kết nối thành công.
 
 ## 5. Quy trình triển khai production
 
@@ -276,12 +276,11 @@ Cần kiểm tra HTTP endpoint để xác minh cả service availability lẫn g
 Ví dụ:
 
 ```bash
-curl -i http://YOUR_PUBLIC_HOST/api/catalog/health
+curl -i https://pjgamepulse.duckdns.org/api/catalog/health
 
-curl -i http://YOUR_PUBLIC_HOST/api/analytics/health
+curl -i https://pjgamepulse.duckdns.org/api/analytics/health
 ```
 
-Thay `YOUR_PUBLIC_HOST` bằng hostname hoặc IP của ứng dụng đã triển khai.
 
 HTTP 200 cho biết endpoint đang phản hồi thành công. Tuy nhiên, cần thêm functional test để xác nhận toàn bộ chức năng hoạt động chính xác.
 
@@ -331,9 +330,8 @@ Production RDS sử dụng Single-AZ và không có cơ chế tự động failo
 
 ### HTTP Demo
 
-Bản demo công khai đã kiểm chứng sử dụng HTTP.
 
-HTTPS chưa được kích hoạt đầy đủ trong bản triển khai công khai đã kiểm thử, còn việc kích hoạt CloudFront bị giới hạn bởi AWS account.
+Mặc dù việc kích hoạt CloudFront bị giới hạn bởi AWS account, HTTPS công khai đã được triển khai thành công bằng Caddy, DuckDNS và Let's Encrypt mà không cần bổ sung dịch vụ AWS.
 
 ### Khả năng tái lập deployment
 
@@ -357,7 +355,7 @@ Quá trình kiểm tra cho thấy các application service chính và public end
 
 Đồng thời, dự án cho thấy sự khác biệt giữa một hệ thống demo triển khai thành công và một hệ thống production có tính sẵn sàng cao.
 
-Các cải tiến tiếp theo nên tập trung vào HTTPS được kiểm chứng, bảo mật deployment, immutable release, kiểm tra khôi phục database và khả năng sẵn sàng của hạ tầng.
+Các cải tiến tiếp theo nên tập trung vào bảo mật deployment, immutable release, kiểm tra khôi phục database và khả năng sẵn sàng của hạ tầng.
 
 ## Tài liệu tham khảo
 

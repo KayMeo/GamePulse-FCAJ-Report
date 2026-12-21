@@ -29,6 +29,7 @@ pre: " <b>1.10. </b> "
 | 10 | Prepare technical blogs and bilingual workshop documentation | 19/12/2026 | 20/12/2026 | [FCAJ Workshop Sample](https://workshop-sample.awsfcaj.com/) |
 | 11 | Review infrastructure security, resource configuration and potential improvements | 21/12/2026 | 23/12/2026 (Planned) | [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) |
 | 12 | Review technical documentation, screenshots and demonstration materials | 24/12/2026 | 25/12/2026 (Planned) | [FCAJ Workshop Sample](https://workshop-sample.awsfcaj.com/) |
+| 13 | Configure DuckDNS, enable automatic HTTPS using Caddy and Let's Encrypt, and verify public API connectivity | 21/12/2026 | 21/12/2026 | [Caddy Automatic HTTPS](https://caddyserver.com/docs/automatic-https) |
 
 ### Week 10 Achievements:
 

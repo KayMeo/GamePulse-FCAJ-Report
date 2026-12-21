@@ -17,7 +17,7 @@ This section also evaluates infrastructure costs, current limitations, and poten
 Open a web browser and access the public address of the GamePulse EC2 instance:
 
 ```text
-http://<EC2-PUBLIC-ADDRESS>
+https://pjgamepulse.duckdns.org
 ```
 
 Verify the following functionality:
@@ -38,9 +38,9 @@ Connect to the EC2 instance through AWS Systems Manager Session Manager.
 Execute the following commands to verify the Catalog and Analytics services through the gateway:
 
 ```bash
-curl -i http://localhost/api/catalog/health
+curl -i https://pjgamepulse.duckdns.org/api/catalog/health
 
-curl -i http://localhost/api/analytics/health
+curl -i https://pjgamepulse.duckdns.org/api/analytics/health
 ```
 
 Both endpoints are expected to return an HTTP 200 response.
@@ -96,7 +96,7 @@ The results demonstrate that the primary GamePulse application components have b
 
 The estimated monthly infrastructure cost was calculated using AWS Pricing Calculator for the Asia Pacific (Sydney) region.
 
-![GamePulse monthly AWS cost estimate](/images/02-cost-estimate.png)
+![GamePulse monthly AWS cost estimate](/images/gamepulse-aws-cost-estimate.png)
 
 The estimated costs are summarized below:
 
@@ -142,7 +142,6 @@ Although the deployment is operational, several limitations remain.
 |------------|-------------|
 | Single EC2 instance | Application availability depends on one server |
 | Single-AZ RDS | Database deployment does not provide Multi-AZ failover |
-| Public HTTP access | The demonstration website currently uses HTTP |
 | Database certificate verification | Encrypted connections are required, but full certificate and hostname verification is not enforced |
 | SSH-based deployment | The primary deployment workflow still uses SSH |
 | Optional data collection | The collection pipeline is not continuously enabled by default |
@@ -154,7 +153,6 @@ These limitations reflect the project's current demonstration scope and infrastr
 
 Future improvements may include:
 
-- Configure a domain name and HTTPS access.
 - Introduce a load balancer and additional application instances.
 - Evaluate Amazon RDS Multi-AZ deployment.
 - Implement full PostgreSQL certificate verification.
@@ -165,6 +163,24 @@ Future improvements may include:
 - Optimize infrastructure resources based on observed usage.
 
 These improvements should be evaluated according to application requirements and available infrastructure budget.
+
+## Step 9: Verify HTTPS deployment
+
+On December 21, 2026, HTTPS was successfully enabled using DuckDNS, Caddy, and Let's Encrypt.
+
+| Verification | Result |
+|---|---|
+| Public HTTPS access | 200 OK |
+| HTTP-to-HTTPS redirection | 308 Permanent Redirect |
+| TLS certificate | Let's Encrypt – Successfully issued |
+| Catalog API | OK – Database connected |
+| Analytics API | OK – Database connected |
+| HSTS security header | Enabled |
+| Automatic certificate renewal | Configured |
+
+The public website is available at [GamePulse](https://pjgamepulse.duckdns.org).
+
+This solution provides encrypted public access without requiring additional AWS services or paid domain registration.
 
 ## Conclusion
 

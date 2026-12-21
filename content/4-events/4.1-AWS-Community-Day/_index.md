@@ -7,6 +7,14 @@ pre: " <b>4.1. </b> "
 
 ## AWS Community Day Vietnam 2026
 
+### Event Information
+
+- **Date:** November 21, 2026 (Saturday)
+- **Time:** 08:30 – 17:00
+- **Location:** A1 Auditorium, Hanoi University (HANU), Km9, Nguyen Trai Street, Dai Mo Ward, Hanoi, Vietnam.
+- **Role:** Attendee
+- **Purpose:** Learning from experienced professionals, networking, and exploring career development opportunities within the AWS community.
+
 ### Personal Experience
 
 During my internship, I had the opportunity to participate in AWS Community Day Vietnam 2026.
