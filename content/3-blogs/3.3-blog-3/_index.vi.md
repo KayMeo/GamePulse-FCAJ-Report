@@ -2,7 +2,6 @@
 title: "Triển khai ứng dụng container trên AWS"
 weight: 3
 chapter: false
-pre: " <b> 3.3. </b> "
 ---
 
 ## Giới thiệu
