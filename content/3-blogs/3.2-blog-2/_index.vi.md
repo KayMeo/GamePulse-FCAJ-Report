@@ -2,6 +2,7 @@
 title: "Bảo mật CI/CD với GitHub OIDC"
 weight: 2
 chapter: false
+pre: "<b>3.1. </b>"
 ---
 
 ## Giới thiệu
