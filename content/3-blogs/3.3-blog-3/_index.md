@@ -2,6 +2,7 @@
 title: "Containerized Deployment on AWS"
 weight: 3
 chapter: false
+pre: "<b>3.3. </b>"
 ---
 
 ## Introduction
